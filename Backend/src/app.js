@@ -1,10 +1,12 @@
 const express = require('express');
 require('dotenv').config();
+const cors = require('cors');
 const multer = require('multer');
 const uploadFile = require('./services/storage.services');
 const postModel = require('./models/post.model');
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 const upload = multer({storage: multer.memoryStorage()});

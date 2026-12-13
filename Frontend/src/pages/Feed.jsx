@@ -1,5 +1,5 @@
-import React, {useState} from "react";
-
+import React, {useState, useEffect} from "react";
+import axios from "axios";
 
 const Feed = () => {
     const [posts, setPosts] = useState([
@@ -9,6 +9,20 @@ const Feed = () => {
             caption: "Caption for the post"
         }
     ]);
+
+    useEffect(() => {
+        // Fetch posts from the backend API and update the state
+        // Example:
+        // fetch('/api/posts')
+        //   .then(response => response.json())
+        //   .then(data => setPosts(data));
+        axios.get("http://localhost:3000/posts")
+        .then((response) => {
+            //console.log(response.data);
+            setPosts(response.data.posts);
+        })
+    }
+, []);
 
   return (
     <section className="feed-section">
